@@ -1,7 +1,7 @@
 # Build context MUST be the repository root (the web app depends on the
 # local cf-warp fork via "file:.."), e.g.:
 #   docker build -f web/Dockerfile -t cf-warpweb .
-FROM oven/bun:1-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS build
+FROM oven/bun:1-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS build
 
 WORKDIR /app
 # Workspace manifests + single lockfile (root package + web member)
@@ -16,7 +16,7 @@ COPY web/index.js ./web/
 
 # ----------------------------------------------------------------------------
 
-FROM oven/bun:1-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b
+FROM oven/bun:1-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645
 
 WORKDIR /app
 COPY --from=build /app .
